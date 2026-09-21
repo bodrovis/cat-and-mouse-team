@@ -11,6 +11,8 @@ description: "Official and fan translations by Cat&Mouse, including books, games
   button="Read on our blog (ru)"
   href2="https://bodrovis.tech/tags/witcher-return-to-elysium/"
   button2="Read on our blog (en)"
+  href3="https://youtu.be/rXqLZtgwYu0"
+  button3="Audio version (ru)"
 >}}
 Our own book, a crossover fanfiction combining the worlds of The Witcher and Disco Elysium. What would happen if Geralt suffered the same unfortunate fate as Lieutenant Du Bois? Can he solve the case and remember what happened to him in the first place? The book combines detective fiction, absurdity, and a search for identity.
 {{< /translation >}}
