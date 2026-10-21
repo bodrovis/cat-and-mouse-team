@@ -8,7 +8,7 @@ description: "Cat&Mouse is a team of translators working on books and video game
   </p>
 
   <p class="text-lg sm:text-xl mb-6 sm:mb-10 leading-relaxed text-slate-700">
-    <span class="font-semibold text-slate-900">Looking to hire us?</span> <a href="mailto:bodrovis@proton.me">Drop us a line</a> and we can discuss your project.
+    <span class="font-semibold text-slate-900">Looking to hire us?</span> <a href="mailto:bodrovis@proton.me" class="underline hover:no-underline">Drop us a line</a> and we can discuss your project.
   </p>
 
   <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
