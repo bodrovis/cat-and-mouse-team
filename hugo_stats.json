@@ -61,6 +61,7 @@
       "group-hover:opacity-100",
       "h-24",
       "hover:bg-slate-900",
+      "hover:no-underline",
       "hover:text-slate-700",
       "hover:text-white",
       "inline-flex",
@@ -133,6 +134,7 @@
       "text-xl",
       "transition",
       "type-page",
+      "underline",
       "w-24"
     ],
     "ids": [

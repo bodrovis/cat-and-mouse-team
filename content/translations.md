@@ -25,6 +25,8 @@ Our own book, a crossover fanfiction combining the worlds of The Witcher and Dis
   button2="Read on our blog (ru)"
   href="https://bodrovis.tech/posts/louis-wain-illness-art-historical-evidence/"
   button="Read on our blog (en)"
+  href3="https://www.youtube.com/watch?v=5EnEKHbKmOA"
+  button3="Audio version (ru)"
 >}}
 A detailed investigation into the life and illness of British artist Louis Wain, best known for his drawings of cats. We examine biographies, contemporary newspapers, archival documents, and surviving medical records, as well as the origins of the famous myth of the “disintegrating cats”.
 {{< /translation >}}
