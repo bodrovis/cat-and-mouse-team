@@ -135,3 +135,25 @@ astronomy, and Christian mysticism.
 
 Available in Russian under the title *Дьявольская бездна*.
 {{< /translation >}}
+
+{{< translation
+  id="louis-wain-cats-rubaiyat"
+  title="Louis Wain: The Cat’s Rubaiyat (1915)"
+  heading="h3"
+  status="done"
+  href="/translations/louis-wain-cats-rubaiyat/"
+  button="Read the story (ru)"
+>}}
+A Russian literary translation of a largely forgotten philosophical
+short story written by Louis Wain and published in *Louis Wain’s
+Annual* in 1915.
+
+Told from the perspective of a cat seeking to understand the mysterious
+"great beyond", the story explores loneliness, love, grief, conscience,
+animal instincts, and the limitations of human perception. Wain weaves
+poetic imagery and philosophical reflections together with direct
+quotations from Edward FitzGerald’s English rendition of the
+*Rubaiyat of Omar Khayyam*.
+
+Available in Russian under the title *Кошачий рубайят*.
+{{< /translation >}}
