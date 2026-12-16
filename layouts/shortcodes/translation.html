@@ -20,6 +20,12 @@
   "planned" "Planned"
 -}}
 
+{{- $heading := .Get "heading" | default "h2" -}}
+
+{{- if not (in (slice "h2" "h3") $heading) -}}
+  {{- errorf "Shortcode %q: invalid heading %q. Expected h2 or h3. See %s" .Name $heading .Position -}}
+{{- end -}}
+
 {{- $bg := index $statusClass $status | default "bg-slate-500" -}}
 {{- $label := index $statusText $status | default $status -}}
 
@@ -40,10 +46,20 @@
   aria-labelledby="{{ $id }}"
   class="mb-10 border-b border-slate-900 pb-8 last:border-b-0 last:pb-0"
 >
-  <h2
-    id="{{ $id }}"
-    class="group text-xl sm:text-2xl font-semibold mb-4 scroll-mt-24"
-  >
+  {{- $headingClass := "group font-semibold mb-4 scroll-mt-24" -}}
+
+  {{- if eq $heading "h3" -}}
+    {{- $headingClass = printf "%s text-lg sm:text-xl" $headingClass -}}
+  {{- else -}}
+    {{- $headingClass = printf "%s text-xl sm:text-2xl" $headingClass -}}
+  {{- end -}}
+
+  {{ if eq $heading "h3" }}
+    <h3 id="{{ $id }}" class="{{ $headingClass }}">
+  {{ else }}
+    <h2 id="{{ $id }}" class="{{ $headingClass }}">
+  {{ end }}
+
     <a
       href="#{{ $id }}"
       class="no-underline text-inherit"
@@ -55,7 +71,12 @@
         class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition ml-2 text-slate-500 hover:text-slate-700"
       >#</span>
     </a>
-  </h2>
+
+  {{ if eq $heading "h3" }}
+    </h3>
+  {{ else }}
+    </h2>
+  {{ end }}
 
   <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6">
     <span
@@ -79,10 +100,18 @@
 
     <div class="flex flex-wrap gap-3">
       {{- range $links }}
+        {{- $external := or
+          (hasPrefix .href "https://")
+          (hasPrefix .href "http://")
+          (hasPrefix .href "//")
+        -}}
+
         <a
           href="{{ .href }}"
-          rel="noopener noreferrer"
-          target="_blank"
+          {{ if $external }}
+            rel="noopener noreferrer"
+            target="_blank"
+          {{ end }}
           class="text-slate-900 border border-slate-900 px-4 py-2 rounded-lg text-lg sm:text-xl hover:bg-slate-900 hover:text-white transition duration-300 inline-flex items-center gap-2"
         >
           <span>{{ .button }}</span>
@@ -97,8 +126,13 @@
             stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <path d="M7 7h6v6" />
-            <path d="M7 13 13 7" />
+            {{ if $external }}
+              <path d="M7 7h6v6" />
+              <path d="M7 13 13 7" />
+            {{ else }}
+              <path d="M4 10h12" />
+              <path d="m11 5 5 5-5 5" />
+            {{ end }}
           </svg>
         </a>
       {{- end }}

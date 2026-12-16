@@ -18,20 +18,6 @@ Our own book, a crossover fanfiction combining the worlds of The Witcher and Dis
 {{< /translation >}}
 
 {{< translation
-  id="louis-wain"
-  title="Louis Wain: Illness, Art, and Historical Evidence"
-  status="done"
-  href2="https://bodrovis.tech/posts/luis-ueyn-bolezn-iskusstvo-istoricheskie-svidetelstva/"
-  button2="Read on our blog (ru)"
-  href="https://bodrovis.tech/posts/louis-wain-illness-art-historical-evidence/"
-  button="Read on our blog (en)"
-  href3="https://www.youtube.com/watch?v=5EnEKHbKmOA"
-  button3="Audio version (ru)"
->}}
-A detailed investigation into the life and illness of British artist Louis Wain, best known for his drawings of cats. We examine biographies, contemporary newspapers, archival documents, and surviving medical records, as well as the origins of the famous myth of the “disintegrating cats”.
-{{< /translation >}}
-
-{{< translation
   id="lost-in-panama"
   title="Lost in Panama: The Tragedy of the Pianista Trail"
   status="done"
@@ -91,4 +77,61 @@ Available in Russian.
 
 - SlimLizzy — translation and guide
 - Ailura — proofreading, editing, and quality assurance
+{{< /translation >}}
+
+<h2
+  id="louis-wain-project"
+  class="group text-xl sm:text-2xl font-semibold mb-4 scroll-mt-24"
+>
+  <a
+    href="#louis-wain-project"
+    class="no-underline text-inherit"
+  >
+    Louis Wain: Research and literary translations
+    <span
+      aria-hidden="true"
+      class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition ml-2 text-slate-500 hover:text-slate-700"
+    >#</span>
+  </a>
+</h2>
+
+<p class="text-lg sm:text-xl leading-relaxed text-slate-700 mb-6">
+  Beyond his famous illustrations of cats, British artist Louis Wain
+  also wrote fiction. We explore his life, artistic legacy, and
+  lesser-known literary works through historical research and Russian
+  translations.
+</p>
+
+{{< translation
+  id="louis-wain"
+  title="Louis Wain: Illness, Art, and Historical Evidence"
+  status="done"
+  href2="https://bodrovis.tech/posts/luis-ueyn-bolezn-iskusstvo-istoricheskie-svidetelstva/"
+  button2="Read on our blog (ru)"
+  href="https://bodrovis.tech/posts/louis-wain-illness-art-historical-evidence/"
+  button="Read on our blog (en)"
+  href3="https://www.youtube.com/watch?v=5EnEKHbKmOA"
+  button3="Audio version (ru)"
+  heading="h3"
+>}}
+A detailed investigation into the life and illness of British artist Louis Wain, best known for his drawings of cats. We examine biographies, contemporary newspapers, archival documents, and surviving medical records, as well as the origins of the famous myth of the “disintegrating cats”.
+{{< /translation >}}
+
+{{< translation
+  id="louis-wain-devils-dip"
+  title="Louis Wain: The Devil’s Dip (1912)"
+  heading="h3"
+  status="done"
+  href="/translations/louis-wain-devils-dip/"
+  button="Read the story (ru)"
+>}}
+A Russian literary translation of a largely forgotten short story
+written by Louis Wain and published in *Louis Wain’s Annual* in 1912.
+
+A mysterious celestial event turns a peaceful voyage across the
+Atlantic into a terrifying encounter with supernatural forces.
+The story combines maritime adventure, cosmic horror, speculative
+astronomy, and Christian mysticism.
+
+Available in Russian under the title *Дьявольская бездна*.
 {{< /translation >}}

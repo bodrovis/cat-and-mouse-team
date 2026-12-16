@@ -1,0 +1,14 @@
+<div
+  class="text-lg sm:text-xl leading-relaxed text-slate-800
+         [&_p]:mb-3
+         [&_p]:indent-8
+         [&_p:last-child]:mb-0
+         [&_blockquote]:border-l-4
+         [&_blockquote]:border-slate-300
+         [&_blockquote]:pl-5
+         [&_blockquote]:italic
+         [&_hr]:my-8"
+  lang="{{ .Get "lang" | default "ru" }}"
+>
+  {{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
+</div>
