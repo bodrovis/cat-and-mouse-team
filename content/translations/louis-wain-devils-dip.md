@@ -18,6 +18,9 @@ slug: "louis-wain-devils-dip"
 
   <dt class="font-semibold text-slate-900">Перевод</dt>
   <dd>Cat&Mouse Team</dd>
+
+  <dt class="font-semibold text-slate-900">Аудиоверсия</dt>
+  <dd><a href="https://www.youtube.com/watch?v=4G0y0CFJjvA">youtube.com/watch?v=4G0y0CFJjvA</a></dd>
 </dl>
 
 {{< story >}}

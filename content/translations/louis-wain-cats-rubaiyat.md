@@ -17,6 +17,9 @@ description: "Русский перевод философского расск�
 
   <dt class="font-semibold text-slate-900">Перевод</dt>
   <dd>Cat&amp;Mouse Team</dd>
+
+  <dt class="font-semibold text-slate-900">Аудиоверсия</dt>
+  <dd><a href="https://www.youtube.com/watch?v=oqY35QT9VvM">youtube.com/watch?v=oqY35QT9VvM</a></dd>
 </dl>
 
 {{< story >}}

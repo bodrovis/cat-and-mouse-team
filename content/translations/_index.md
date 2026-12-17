@@ -118,6 +118,30 @@ A detailed investigation into the life and illness of British artist Louis Wain,
 {{< /translation >}}
 
 {{< translation
+  id="louis-wain-phantom-ship"
+  title="Louis Wain: The Phantom Ship (1914)"
+  heading="h3"
+  status="done"
+  href="/translations/louis-wain-phantom-ship/"
+  button="Read the story (ru)"
+>}}
+A Russian literary translation of a largely forgotten supernatural
+short story written by Louis Wain and published in *Louis Wain’s
+Annual* in 1914.
+
+A mysterious phantom ship sails the oceans, inhabited by spectral
+beings and ruled by a powerful master. Among its inhabitants is
+a rebellious spirit who retains something of his earthly nature
+and refuses to submit to supernatural control.
+
+Combining vivid maritime imagery, supernatural horror, and Christian
+mysticism, Wain explores lost love, human will, moral responsibility,
+and spiritual redemption.
+
+Available in Russian under the title *Корабль-призрак*.
+{{< /translation >}}
+
+{{< translation
   id="louis-wain-devils-dip"
   title="Louis Wain: The Devil’s Dip (1912)"
   heading="h3"
