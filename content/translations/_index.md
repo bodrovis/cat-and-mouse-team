@@ -118,6 +118,25 @@ A detailed investigation into the life and illness of British artist Louis Wain,
 {{< /translation >}}
 
 {{< translation
+  id="louis-wain-devils-dip"
+  title="Louis Wain: The Devil’s Dip (1912)"
+  heading="h3"
+  status="done"
+  href="/translations/louis-wain-devils-dip/"
+  button="Read the story (ru)"
+>}}
+A Russian literary translation of a largely forgotten short story
+written by Louis Wain and published in *Louis Wain’s Annual* in 1912.
+
+A mysterious celestial event turns a peaceful voyage across the
+Atlantic into a terrifying encounter with supernatural forces.
+The story combines maritime adventure, cosmic horror, speculative
+astronomy, and Christian mysticism.
+
+Available in Russian under the title *Дьявольская бездна*.
+{{< /translation >}}
+
+{{< translation
   id="louis-wain-phantom-ship"
   title="Louis Wain: The Phantom Ship (1914)"
   heading="h3"
@@ -139,25 +158,6 @@ mysticism, Wain explores lost love, human will, moral responsibility,
 and spiritual redemption.
 
 Available in Russian under the title *Корабль-призрак*.
-{{< /translation >}}
-
-{{< translation
-  id="louis-wain-devils-dip"
-  title="Louis Wain: The Devil’s Dip (1912)"
-  heading="h3"
-  status="done"
-  href="/translations/louis-wain-devils-dip/"
-  button="Read the story (ru)"
->}}
-A Russian literary translation of a largely forgotten short story
-written by Louis Wain and published in *Louis Wain’s Annual* in 1912.
-
-A mysterious celestial event turns a peaceful voyage across the
-Atlantic into a terrifying encounter with supernatural forces.
-The story combines maritime adventure, cosmic horror, speculative
-astronomy, and Christian mysticism.
-
-Available in Russian under the title *Дьявольская бездна*.
 {{< /translation >}}
 
 {{< translation
