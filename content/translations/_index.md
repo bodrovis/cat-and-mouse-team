@@ -97,9 +97,9 @@ Available in Russian.
 
 <p class="text-lg sm:text-xl leading-relaxed text-slate-700 mb-6">
   Beyond his famous illustrations of cats, British artist Louis Wain
-  also wrote fiction. We explore his life, artistic legacy, and
-  lesser-known literary works through historical research and Russian
-  translations.
+  also wrote fiction. So did his sister Caroline. We explore the
+  family's creative legacy through historical research and Russian
+  translations of their largely forgotten literary works.
 </p>
 
 {{< translation
@@ -115,6 +115,26 @@ Available in Russian.
   heading="h3"
 >}}
 A detailed investigation into the life and illness of British artist Louis Wain, best known for his drawings of cats. We examine biographies, contemporary newspapers, archival documents, and surviving medical records, as well as the origins of the famous myth of the “disintegrating cats”.
+{{< /translation >}}
+
+{{< translation
+  id="louis-wain-where-mystery-reigns-supreme"
+  title="Louis Wain: Where Mystery Reigns Supreme (1907)"
+  heading="h3"
+  status="done"
+  href="/translations/louis-wain-where-mystery-reigns-supreme/"
+  button="Read the story (ru)"
+>}}
+A Russian literary translation of a short story by Louis Wain,
+published in *Louis Wain’s Annual* in 1907.
+
+After a violent storm in the Atlantic, a helmsman named Bill finds
+himself tied to the wheel of a wrecked vessel, surrounded by hungry
+sharks. What follows is an extraordinary journey into the depths
+of the ocean, where the boundaries between reality and imagination
+begin to blur.
+
+Available in Russian under the title *Там, где безраздельно царит тайна*.
 {{< /translation >}}
 
 {{< translation
@@ -134,6 +154,26 @@ The story combines maritime adventure, cosmic horror, speculative
 astronomy, and Christian mysticism.
 
 Available in Russian under the title *Дьявольская бездна*.
+{{< /translation >}}
+
+{{< translation
+  id="caroline-wain-sixth-sense"
+  title="Caroline Wain: The Sixth Sense (1912)"
+  heading="h3"
+  status="done"
+  href="/translations/caroline-wain-sixth-sense/"
+  button="Read the story (ru)"
+>}}
+A Russian literary translation of a supernatural short story by
+Caroline Wain, the sister of British artist Louis Wain, published
+in *Louis Wain’s Annual* in 1912.
+
+An aviator discovers that he can see mysterious shadowy beings
+during his flights. One night, an apparition asks him to save
+a young girl, promising to save his life in return. Fulfilling
+that promise, however, may cost him the very thing he loves most.
+
+Available in Russian under the title *Шестое чувство*.
 {{< /translation >}}
 
 {{< translation
