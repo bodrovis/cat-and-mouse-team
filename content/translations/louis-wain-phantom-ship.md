@@ -17,6 +17,9 @@ description: "Русский перевод мистико-философско�
 
   <dt class="font-semibold text-slate-900">Перевод</dt>
   <dd>Cat&amp;Mouse Team</dd>
+
+  <dt class="font-semibold text-slate-900">Аудиоверсия</dt>
+  <dd><a href="https://youtu.be/C6tI3wUVY4A">youtu.be/C6tI3wUVY4A</a></dd>
 </dl>
 
 {{< story >}}
