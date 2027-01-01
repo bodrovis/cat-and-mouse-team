@@ -11,7 +11,7 @@ disableKinds = ["taxonomy", "term"]
   description = 'Cat & Mouse is an independent translation team working on video game localization, literary translations, original books, and in-depth game guides.'
   shortName = 'Cat & Mouse'
   email = 'bodrovis@proton.me'
-  images = ['images/og-default.jpg']
+  images = ['images/og-default.png']
 
 [markup]
   [markup.goldmark]

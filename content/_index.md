@@ -3,14 +3,15 @@ description: "Cat & Mouse is an independent translation team working on literary
 ---
 
 <div class="max-w-3xl mx-auto text-center px-4 sm:px-0">
-  <p class="text-lg sm:text-xl mb-6 sm:mb-10 leading-relaxed text-slate-700">
+  <p class="text-lg sm:text-xl mb-6 sm:mb-10 leading-relaxed text-pretty text-slate-700">
     <strong class="font-semibold text-slate-900">Cat &amp; Mouse</strong> is a small,
     independent team of translators and writers. We translate books and video games,
     write detailed game guides, and occasionally publish books of our own.
     We also enjoy digging through archives and uncovering forgotten stories.
+    Founded by <a href="https://bodrovis.tech/" class="underline underline-offset-2 hover:no-underline">Ilya Krukowski</a>.
   </p>
 
-  <p class="text-lg sm:text-xl mb-6 sm:mb-10 leading-relaxed text-slate-700">
+  <p class="text-lg sm:text-xl mb-6 sm:mb-10 leading-relaxed text-pretty text-slate-700">
     <strong class="font-semibold text-slate-900">Looking to hire us?</strong>
     <a
       href="mailto:bodrovis@proton.me"

@@ -1,6 +1,6 @@
 {{- $classes := dict
-  "2" "text-xl sm:text-2xl"
-  "3" "text-lg sm:text-xl"
+  "2" "text-2xl sm:text-3xl"
+  "3" "text-xl sm:text-2xl"
 -}}
 
 {{- $size := index $classes (printf "%d" .Level) -}}
@@ -8,7 +8,7 @@
 {{- if and .Page.IsSection $size }}
   <h{{ .Level }}
     id="{{ .Anchor }}"
-    class="group {{ $size }} font-semibold mb-4 scroll-mt-24"
+    class="group {{ $size }} font-semibold leading-snug text-balance mb-4 scroll-mt-24"
   >
     <a
       href="#{{ .Anchor }}"

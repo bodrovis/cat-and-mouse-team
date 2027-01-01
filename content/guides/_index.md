@@ -3,7 +3,7 @@ title: "Game guides"
 description: "Explore detailed walkthroughs, story analysis, and puzzle solutions for Chrono Cross, Return of the Obra Dinn, The Case of the Golden Idol, and more."
 ---
 
-<p class="text-lg sm:text-xl mb-10 leading-relaxed text-slate-700">
+<p class="text-lg sm:text-xl mb-10 leading-relaxed text-pretty text-slate-700">
   Our guides cover everything from solving individual puzzles to piecing together
   complex storylines and completing games on the highest difficulty settings.
   All guides are written by SlimLizzy and are currently available

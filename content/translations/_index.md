@@ -3,7 +3,7 @@ title: "Translations and books"
 description: "Explore Cat & Mouse’s official and fan translations of books and video games, original fiction, and historical research into the life and works of Louis Wain."
 ---
 
-<p class="text-lg sm:text-xl mb-10 leading-relaxed text-slate-700">
+<p class="text-lg sm:text-xl mb-10 leading-relaxed text-pretty text-slate-700">
   Here you'll find our official and fan translations of books and video games,
   along with our own fiction and historical research. Most of our translations
   are into Russian, although some of our original works are also available

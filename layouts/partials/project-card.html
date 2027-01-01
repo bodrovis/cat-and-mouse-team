@@ -6,6 +6,8 @@
 {{- $author := .author | default "" -}}
 {{- $authorRole := .authorRole | default "author" -}}
 
+{{/* Validate parameters */}}
+
 {{- if or (not $id) (not $title) (not $links) -}}
   {{- errorf "Shortcode %q requires id, title and at least one link. See %s" .name .position -}}
 {{- end -}}
@@ -13,6 +15,8 @@
 {{- if not (in (slice "h2" "h3") $heading) -}}
   {{- errorf "Shortcode %q: invalid heading %q. Expected h2 or h3. See %s" .name $heading .position -}}
 {{- end -}}
+
+{{/* Project statuses */}}
 
 {{- $statuses := dict
   "done" (dict
@@ -51,18 +55,26 @@
   {{- .page.Store.Add "projects" (slice $project) -}}
 {{- end -}}
 
-{{- $headingClass := "group font-semibold mb-4 scroll-mt-24" -}}
+{{/* Heading styles */}}
 
-{{- if eq $heading "h3" -}}
-  {{- $headingClass = printf "%s text-lg sm:text-xl" $headingClass -}}
-{{- else -}}
-  {{- $headingClass = printf "%s text-xl sm:text-2xl" $headingClass -}}
-{{- end -}}
+{{- $headingSizes := dict
+  "h2" "text-2xl sm:text-3xl"
+  "h3" "text-xl sm:text-2xl"
+-}}
+
+{{- $headingClass := printf
+  "group %s font-semibold leading-snug text-balance mb-4 scroll-mt-24"
+  (index $headingSizes $heading)
+-}}
+
+{{- $siteURL := urls.Parse site.BaseURL -}}
 
 <section
   aria-labelledby="{{ $id }}"
   class="mb-10 border-b border-slate-900 pb-8 last:border-b-0 last:pb-0"
 >
+  {{/* Project heading */}}
+
   {{ if eq $heading "h3" }}
     <h3 id="{{ $id }}" class="{{ $headingClass }}">
   {{ else }}
@@ -85,6 +97,8 @@
   {{ else }}
     </h2>
   {{ end }}
+
+  {{/* Status and project links */}}
 
   <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6">
     <span
@@ -117,7 +131,6 @@
     <div class="flex flex-wrap gap-3">
       {{- range $links }}
         {{- $url := urls.Parse .href -}}
-        {{- $siteURL := urls.Parse site.BaseURL -}}
         {{- $external := and $url.Host (ne $url.Host $siteURL.Host) -}}
 
         <a
@@ -126,7 +139,7 @@
             rel="noopener noreferrer"
             target="_blank"
           {{- end }}
-          class="text-slate-900 border border-slate-900 px-4 py-2 rounded-lg text-lg sm:text-xl hover:bg-slate-900 hover:text-white transition-colors duration-300 inline-flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
+          class="text-slate-900 border border-slate-900 px-4 py-2 rounded-lg text-lg sm:text-xl font-medium hover:bg-slate-900 hover:text-white transition-colors duration-300 inline-flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
         >
           <span>{{ .button }}</span>
 
@@ -153,15 +166,17 @@
     </div>
   </div>
 
+  {{/* Project description */}}
+
   {{- with .inner }}
     <div
-      class="text-lg sm:text-xl leading-relaxed text-slate-700
+      class="text-lg sm:text-xl leading-relaxed text-pretty text-slate-700
              [&_p]:mb-4
              [&_p:last-child]:mb-0
              [&_ul]:list-disc
-             [&_ul]:list-inside
+             [&_ul]:list-outside
              [&_ul]:space-y-2
-             [&_ul]:px-4
+             [&_ul]:pl-6
              [&_a]:underline
              [&_a]:decoration-dashed
              [&_a:hover]:text-slate-600
@@ -170,6 +185,8 @@
       {{ . | strings.TrimSpace | $.page.RenderString (dict "display" "block") }}
     </div>
   {{- end }}
+
+  {{/* Author attribution */}}
 
   {{- with $author }}
     <p class="mt-4 text-lg sm:text-xl text-slate-700">

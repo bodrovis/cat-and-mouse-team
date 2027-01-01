@@ -22,6 +22,12 @@
   "alternateName" (site.Params.shortName | default "Cat & Mouse")
   "url" $home
   "description" site.Params.description
+  "founder" (dict
+    "@type" "Person"
+    "@id" "https://bodrovis.tech/#person"
+    "name" "Ilya Krukowski"
+    "url" "https://bodrovis.tech/"
+  )
 -}}
 
 {{- with site.Params.email -}}

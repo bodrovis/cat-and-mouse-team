@@ -20,7 +20,7 @@
   {{- end -}}
 {{- end -}}
 
-{{- $description = $description | plainify | htmlUnescape -}}
+{{- $description = $description | plainify | htmlUnescape | strings.TrimSpace -}}
 
 {{- $images := .Params.images | default site.Params.images -}}
 {{- $ogImage := false -}}
@@ -41,6 +41,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link
+    rel="preload"
+    href="{{ "fonts/open-sans-v44-cyrillic_latin-regular.woff2" | relURL }}"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  >
+
+  <link
+    rel="preload"
+    href="{{ "fonts/lora-v37-cyrillic_latin-700.woff2" | relURL }}"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  >
 
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
@@ -95,9 +111,10 @@
   <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 </head>
 
-<body class="bg-white type-{{ .Type | urlize }} kind-{{ .Kind | urlize }}">
+<body class="bg-white text-slate-900 type-{{ .Type | urlize }} kind-{{ .Kind | urlize }}">
   <a
     href="#main-content"
+    lang="en"
     class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900 focus:shadow-lg"
   >
     Skip to content
@@ -110,7 +127,10 @@
     {{ block "main" . }}{{ end }}
   </main>
 
-  <footer class="border-t border-slate-300 bg-slate-50 text-slate-700 text-center px-4 py-8 mt-12">
+  <footer
+    lang="en"
+    class="border-t border-slate-300 bg-slate-50 text-slate-700 text-center px-4 py-8 mt-12"
+  >
     <p class="font-semibold text-lg">
       &copy; {{ now.Year }} {{ site.Params.shortName | default $siteTitle }}
       <span class="mx-2 opacity-50" aria-hidden="true">&bull;</span>
@@ -119,13 +139,14 @@
           href="https://github.com/bodrovis/cat-and-mouse-team"
           target="_blank"
           rel="noopener noreferrer"
+          class="underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
         >
           Source code
         </a>
       </small>
     </p>
 
-    <p class="mt-2 max-w-2xl mx-auto text-sm leading-relaxed">
+    <p class="mt-2 max-w-2xl mx-auto text-sm leading-relaxed text-pretty">
       Unless otherwise stated, our translations and original materials are protected
       by copyright. Reproduction, redistribution, or republication requires prior
       written permission from the Cat &amp; Mouse team, except as permitted by
@@ -135,7 +156,7 @@
         href="https://eur-lex.europa.eu/eli/dir/2001/29/oj/eng"
         target="_blank"
         rel="noopener noreferrer"
-        class="italic underline underline-offset-2 hover:text-slate-900"
+        class="italic underline underline-offset-2 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
       >
         Directive 2001/29/EC of the European Parliament and of the Council</a>.
     </p>
