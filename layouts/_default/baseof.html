@@ -1,55 +1,87 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Locale | default "ru-RU" }}" dir="{{ .Site.Language.Direction | default "ltr" }}">
+{{- $locale := .Params.contentLanguage | default site.Language.Locale | default "en-US" -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $siteTitle := site.Title -}}
+{{- $title := $siteTitle -}}
+{{- $description := site.Params.description -}}
 
-<head>
-  {{- $siteTitle := .Site.Title -}}
-  {{- $defaultDescription := .Site.Params.description | default "Команда переводчиков Cat & Mouse. Переводы игр и руководства." -}}
-
-  {{- $title := $siteTitle -}}
-  {{- if eq .Kind "404" -}}
-    {{- $title = printf "Страница не найдена | %s" $siteTitle -}}
-  {{- else if not .IsHome -}}
+{{- if $is404 -}}
+  {{- $title = printf "Page not found | %s" $siteTitle -}}
+  {{- $description = "The requested page could not be found." -}}
+{{- else -}}
+  {{- if not .IsHome -}}
     {{- with .Title -}}
       {{- $title = printf "%s | %s" . $siteTitle -}}
     {{- end -}}
   {{- end -}}
 
-  {{- $description := $defaultDescription -}}
   {{- with .Description -}}
-    {{- $description = . | plainify | htmlUnescape -}}
+    {{- $description = . -}}
   {{- end -}}
+{{- end -}}
 
-  {{- $robots := "index, follow" -}}
-  {{- if eq .Kind "404" -}}
-    {{- $robots = "noindex, follow" -}}
+{{- $description = $description | plainify | htmlUnescape -}}
+
+{{- $images := .Params.images | default site.Params.images -}}
+{{- $ogImage := false -}}
+
+{{- with $images -}}
+  {{- $imagePath := index . 0 -}}
+  {{- with resources.Get $imagePath -}}
+    {{- $ogImage = . | fingerprint -}}
+  {{- else -}}
+    {{- warnf "Open Graph image not found: %s" $imagePath -}}
   {{- end -}}
+{{- end -}}
 
+{{- $ogImageAlt := .Params.imageAlt | default $siteTitle -}}
+
+<html lang="{{ $locale }}" dir="{{ site.Language.Direction | default "ltr" }}">
+
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="{{ $description }}">
-  <meta name="robots" content="{{ $robots }}">
 
   <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="theme-color" content="#f8fafc">
 
-  <link rel="canonical" href="{{ .Permalink }}">
+  {{- if $is404 }}
+    <meta name="robots" content="noindex, follow">
+  {{- else }}
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
-  <meta property="og:title" content="{{ $title }}">
-  <meta property="og:description" content="{{ $description }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:site_name" content="{{ $siteTitle }}">
-  <meta property="og:locale" content="{{ .Site.Language.Locale | default "ru-RU" }}">
-  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+    <link rel="canonical" href="{{ .Permalink }}">
 
-  {{- with .Site.Params.ogImage }}
-    <meta property="og:image" content="{{ . | absURL }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:site_name" content="{{ $siteTitle }}">
+    <meta property="og:locale" content="{{ replace $locale "-" "_" }}">
+    <meta property="og:type" content="{{ .Params.ogType | default "website" }}">
+
+    {{- with $ogImage }}
+      <meta property="og:image" content="{{ .Permalink }}">
+      <meta property="og:image:type" content="{{ .MediaType.Type }}">
+      <meta property="og:image:width" content="{{ .Width }}">
+      <meta property="og:image:height" content="{{ .Height }}">
+      <meta property="og:image:alt" content="{{ $ogImageAlt }}">
+    {{- end }}
+
+    <meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+
+    {{- with $ogImage }}
+      <meta name="twitter:image" content="{{ .Permalink }}">
+      <meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
+    {{- end }}
+
+    {{ partial "jsonld.html" . }}
   {{- end }}
 
-  <meta name="twitter:card" content="{{ if .Site.Params.ogImage }}summary_large_image{{ else }}summary{{ end }}">
-  <meta name="twitter:title" content="{{ $title }}">
-  <meta name="twitter:description" content="{{ $description }}">
-
-  {{- with .OutputFormats.Get "RSS" }}
-    <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $siteTitle }}">
+  {{- with site.Home.OutputFormats.Get "RSS" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $siteTitle }}">
   {{- end }}
 
   {{- with (templates.Defer (dict "key" "global")) }}
@@ -57,33 +89,56 @@
   {{- end }}
 
   <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
   <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 </head>
 
 <body class="bg-white type-{{ .Type | urlize }} kind-{{ .Kind | urlize }}">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900 focus:shadow-lg"
+  >
+    Skip to content
+  </a>
+
   {{ partial "header.html" . }}
 
-  <main class="container mx-auto p-4 sm:p-8">
+  <main id="main-content" class="container mx-auto p-4 sm:p-8">
+    {{ partial "breadcrumbs.html" . }}
     {{ block "main" . }}{{ end }}
   </main>
 
   <footer class="border-t border-slate-300 bg-slate-50 text-slate-700 text-center px-4 py-8 mt-12">
     <p class="font-semibold text-lg">
-      &copy; {{ now.Format "2006" }} Cat&amp;Mouse Team
+      &copy; {{ now.Year }} {{ site.Params.shortName | default $siteTitle }}
       <span class="mx-2 opacity-50" aria-hidden="true">&bull;</span>
       <small>
-        <a href="https://github.com/bodrovis/cat-and-mouse-team" target="_blank" rel="noopener noreferrer">Source code</a>
+        <a
+          href="https://github.com/bodrovis/cat-and-mouse-team"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source code
+        </a>
       </small>
     </p>
 
     <p class="mt-2 max-w-2xl mx-auto text-sm leading-relaxed">
-      Our translations and materials may only be used or redistributed with permission from the Cat&amp;Mouse team.
-      See <span class="italic">Directive 2001/29/EC of the European Parliament and of the Council</span>.
+      Unless otherwise stated, our translations and original materials are protected
+      by copyright. Reproduction, redistribution, or republication requires prior
+      written permission from the Cat &amp; Mouse team, except as permitted by
+      applicable law.
+      See
+      <a
+        href="https://eur-lex.europa.eu/eli/dir/2001/29/oj/eng"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="italic underline underline-offset-2 hover:text-slate-900"
+      >
+        Directive 2001/29/EC of the European Parliament and of the Council</a>.
     </p>
-
   </footer>
 
   <script 

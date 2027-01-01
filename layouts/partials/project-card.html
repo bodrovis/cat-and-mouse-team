@@ -1,0 +1,179 @@
+{{- $id := .id -}}
+{{- $title := .title -}}
+{{- $heading := .heading | default "h2" -}}
+{{- $status := .status | default "done" -}}
+{{- $links := .links -}}
+{{- $author := .author | default "" -}}
+{{- $authorRole := .authorRole | default "author" -}}
+
+{{- if or (not $id) (not $title) (not $links) -}}
+  {{- errorf "Shortcode %q requires id, title and at least one link. See %s" .name .position -}}
+{{- end -}}
+
+{{- if not (in (slice "h2" "h3") $heading) -}}
+  {{- errorf "Shortcode %q: invalid heading %q. Expected h2 or h3. See %s" .name $heading .position -}}
+{{- end -}}
+
+{{- $statuses := dict
+  "done" (dict
+    "label" "Completed"
+    "class" "bg-green-700 text-white"
+  )
+  "progress" (dict
+    "label" "In progress"
+    "class" "bg-yellow-400 text-slate-900"
+  )
+  "planned" (dict
+    "label" "Planned"
+    "class" "bg-slate-600 text-white"
+  )
+-}}
+
+{{- $statusInfo := index $statuses $status -}}
+
+{{- if not $statusInfo -}}
+  {{- errorf "Shortcode %q: invalid status %q. Expected done, progress or planned. See %s" .name $status .position -}}
+{{- end -}}
+
+{{/* Collect project metadata for JSON-LD */}}
+
+{{- if .page.IsSection -}}
+  {{- $project := dict
+    "id" $id
+    "title" $title
+    "type" .name
+    "status" $status
+    "author" $author
+    "links" $links
+    "url" (printf "%s#%s" .page.Permalink $id)
+  -}}
+
+  {{- .page.Store.Add "projects" (slice $project) -}}
+{{- end -}}
+
+{{- $headingClass := "group font-semibold mb-4 scroll-mt-24" -}}
+
+{{- if eq $heading "h3" -}}
+  {{- $headingClass = printf "%s text-lg sm:text-xl" $headingClass -}}
+{{- else -}}
+  {{- $headingClass = printf "%s text-xl sm:text-2xl" $headingClass -}}
+{{- end -}}
+
+<section
+  aria-labelledby="{{ $id }}"
+  class="mb-10 border-b border-slate-900 pb-8 last:border-b-0 last:pb-0"
+>
+  {{ if eq $heading "h3" }}
+    <h3 id="{{ $id }}" class="{{ $headingClass }}">
+  {{ else }}
+    <h2 id="{{ $id }}" class="{{ $headingClass }}">
+  {{ end }}
+
+    <a
+      href="#{{ $id }}"
+      class="no-underline text-inherit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
+    >
+      {{- $title -}}
+      <span
+        aria-hidden="true"
+        class="ml-2 text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:text-slate-700"
+      >#</span>
+    </a>
+
+  {{ if eq $heading "h3" }}
+    </h3>
+  {{ else }}
+    </h2>
+  {{ end }}
+
+  <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6">
+    <span
+      class="{{ $statusInfo.class }} px-4 py-2 rounded-lg inline-flex items-center gap-2 font-semibold shrink-0"
+    >
+      <svg
+        aria-hidden="true"
+        class="size-5 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        {{- if eq $status "done" }}
+          <path d="m5 12 4 4L19 6" />
+        {{- else if eq $status "progress" }}
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        {{- else }}
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 11h18" />
+        {{- end }}
+      </svg>
+
+      <span>{{ $statusInfo.label }}</span>
+    </span>
+
+    <div class="flex flex-wrap gap-3">
+      {{- range $links }}
+        {{- $url := urls.Parse .href -}}
+        {{- $siteURL := urls.Parse site.BaseURL -}}
+        {{- $external := and $url.Host (ne $url.Host $siteURL.Host) -}}
+
+        <a
+          href="{{ .href }}"
+          {{- if $external }}
+            rel="noopener noreferrer"
+            target="_blank"
+          {{- end }}
+          class="text-slate-900 border border-slate-900 px-4 py-2 rounded-lg text-lg sm:text-xl hover:bg-slate-900 hover:text-white transition-colors duration-300 inline-flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
+        >
+          <span>{{ .button }}</span>
+
+          <svg
+            aria-hidden="true"
+            class="size-5 shrink-0"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            {{- if $external }}
+              <path d="M7 7h6v6" />
+              <path d="M7 13 13 7" />
+            {{- else }}
+              <path d="M4 10h12" />
+              <path d="m11 5 5 5-5 5" />
+            {{- end }}
+          </svg>
+        </a>
+      {{- end }}
+    </div>
+  </div>
+
+  {{- with .inner }}
+    <div
+      class="text-lg sm:text-xl leading-relaxed text-slate-700
+             [&_p]:mb-4
+             [&_p:last-child]:mb-0
+             [&_ul]:list-disc
+             [&_ul]:list-inside
+             [&_ul]:space-y-2
+             [&_ul]:px-4
+             [&_a]:underline
+             [&_a]:decoration-dashed
+             [&_a:hover]:text-slate-600
+             [&_a:hover]:no-underline"
+    >
+      {{ . | strings.TrimSpace | $.page.RenderString (dict "display" "block") }}
+    </div>
+  {{- end }}
+
+  {{- with $author }}
+    <p class="mt-4 text-lg sm:text-xl text-slate-700">
+      {{ . }} &mdash; {{ $authorRole }}
+    </p>
+  {{- end }}
+</section>

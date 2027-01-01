@@ -1,5 +1,9 @@
 {{ define "main" -}}
   <article>
+    {{- if .Params.originalTitle }}
+      {{ partial "translation-info.html" . }}
+    {{- end }}
+
     {{ .Content }}
   </article>
 {{- end }}

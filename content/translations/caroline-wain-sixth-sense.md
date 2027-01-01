@@ -1,23 +1,15 @@
 ---
 title: "Кэролайн Уэйн — Шестое чувство (1912)"
 description: "Русский перевод мистического рассказа The Sixth Sense (1912) Кэролайн Уэйн о первых годах авиации, сверхъестественных способностях, дружбе и самопожертвовании."
+contentLanguage: "ru-RU"
+ogType: "article"
+originalTitle: "The Sixth Sense"
+originalAuthor: "Caroline Wain"
+originalAuthorRu: "Кэролайн Уэйн"
+originalLanguage: "en"
+originalPublication: "Louis Wain’s Annual"
+originalYear: 1912
 ---
-
-<dl class="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 mb-8
-           grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-2
-           text-base sm:text-lg text-slate-700">
-  <dt class="font-semibold text-slate-900">Автор</dt>
-  <dd>Кэролайн Уэйн (Caroline Wain)</dd>
-
-  <dt class="font-semibold text-slate-900">Оригинальное название</dt>
-  <dd lang="en">The Sixth Sense</dd>
-
-  <dt class="font-semibold text-slate-900">Издание</dt>
-  <dd><cite lang="en">Louis Wain’s Annual</cite>, 1912</dd>
-
-  <dt class="font-semibold text-slate-900">Перевод</dt>
-  <dd>Cat&amp;Mouse Team</dd>
-</dl>
 
 {{< story >}}
 Я летаю с самой зари авиации. От природы я наделён крепким сложением и всегда чувствовал, как нечто во мне пробуждается и трепещет в такт мерному стуку мотора. Нечто, прежде приводившее меня в неописуемый восторг, а теперь увлекающее в неведомые миры.

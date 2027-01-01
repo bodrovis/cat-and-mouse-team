@@ -1,23 +1,15 @@
 ---
 title: "Луис Уэйн — Там, где безраздельно царит тайна (1907)"
 description: "Русский перевод фантастического рассказа Where Mystery Reigns Supreme (1907) Луиса Уэйна о кораблекрушении, невероятном путешествии в глубины Атлантики и человеческой стойкости."
+contentLanguage: "ru-RU"
+ogType: "article"
+originalTitle: "Where Mystery Reigns Supreme"
+originalAuthor: "Louis Wain"
+originalAuthorRu: "Луис Уэйн"
+originalLanguage: "en"
+originalPublication: "Louis Wain’s Annual"
+originalYear: 1907
 ---
-
-<dl class="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 mb-8
-           grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-2
-           text-base sm:text-lg text-slate-700">
-  <dt class="font-semibold text-slate-900">Автор</dt>
-  <dd>Луис Уэйн (Louis Wain)</dd>
-
-  <dt class="font-semibold text-slate-900">Оригинальное название</dt>
-  <dd lang="en">Where Mystery Reigns Supreme</dd>
-
-  <dt class="font-semibold text-slate-900">Издание</dt>
-  <dd><cite lang="en">Louis Wain’s Annual</cite>, 1907</dd>
-
-  <dt class="font-semibold text-slate-900">Перевод</dt>
-  <dd>Cat&amp;Mouse Team</dd>
-</dl>
 
 {{< story >}}
 На просторах Атлантики, окутанных таинственным покровом ночи, в слабом фосфоресцирующем сиянии то вздымалась, то проваливалась меж волн некая тень. Ветер подхватил пронзительный вопль. В одном месте свечение усилилось, и в нём несколько минут мелькали причудливые тёмные очертания жутких созданий. Из необозримой дали донёсся ответный стон, и вновь всё стихло. Лишь глухо бились волны, скрипели корабельные доски да тоскливо шелестел умирающий ветер.

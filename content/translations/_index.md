@@ -1,20 +1,31 @@
 ---
 title: "Translations and books"
-description: "Official and fan translations by Cat&Mouse, including books, games, guides, and other projects."
+description: "Explore Cat & Mouse’s official and fan translations of books and video games, original fiction, and historical research into the life and works of Louis Wain."
 ---
+
+<p class="text-lg sm:text-xl mb-10 leading-relaxed text-slate-700">
+  Here you'll find our official and fan translations of books and video games,
+  along with our own fiction and historical research. Most of our translations
+  are into Russian, although some of our original works are also available
+  in English.
+</p>
 
 {{< translation
   id="vedmak"
   title="The Witcher: Return to Elysium. The Hanged Man Case"
   status="done"
   href="https://bodrovis.tech/tags/%D0%B2%D0%B5%D0%B4%D1%8C%D0%BC%D0%B0%D0%BA-%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2-%D1%8D%D0%BB%D0%B8%D0%B7%D0%B8%D1%83%D0%BC/"
-  button="Read on our blog (ru)"
+  button="Read in Russian"
   href2="https://bodrovis.tech/tags/witcher-return-to-elysium/"
-  button2="Read on our blog (en)"
+  button2="Read in English"
   href3="https://youtu.be/rXqLZtgwYu0"
-  button3="Audio version (ru)"
+  button3="Listen in Russian"
 >}}
-Our own book, a crossover fanfiction combining the worlds of The Witcher and Disco Elysium. What would happen if Geralt suffered the same unfortunate fate as Lieutenant Du Bois? Can he solve the case and remember what happened to him in the first place? The book combines detective fiction, absurdity, and a search for identity.
+Our own crossover novel bringing together the worlds of *The Witcher* and *Disco Elysium*.
+
+What if Geralt of Rivia suffered the same unfortunate fate as Lieutenant Du Bois? Could he solve a murder while trying to remember who he is and what on earth happened to him in the first place?
+
+Part detective story, part absurdist comedy, the book follows Geralt on a rather unconventional search for his identity.
 {{< /translation >}}
 
 {{< translation
@@ -24,11 +35,11 @@ Our own book, a crossover fanfiction combining the worlds of The Witcher and Dis
   href="https://www.litres.ru/72466783/"
   button="View on LitRes"
 >}}
-The official Russian translation and audiobook edition of *Still Lost in Panama* (*Verschollen in Panama: Die wahre Tragödie vom Pianista Trail*).
+The official Russian translation and audiobook edition of *Still Lost in Panama* (original German title: <em lang="de">Verschollen in Panama: Die wahre Tragödie vom Pianista Trail</em>).
 
-The book examines one of the most mysterious and controversial true crime cases: the disappearance of Dutch tourists Lisanne Froon and Kris Kremers on the Pianista Trail on April 1, 2014. Investigative journalists Christian Hardinghaus and Annette Nenner were given access to official case files and forensic reports, which they analyzed in detail. Their five-month investigation uncovered serious mistakes in the original inquiry. They also interviewed key witnesses, found new evidence, and retraced the possible routes taken by Kris and Lisanne through the Panamanian cloud forest.
+On April 1, 2014, Dutch tourists Lisanne Froon and Kris Kremers disappeared while hiking the Pianista Trail in Panama. Their disappearance remains one of the most widely debated cases in the true crime community.
 
-Available in Russian.
+Investigative journalists Christian Hardinghaus and Annette Nenner gained access to official case files and forensic reports. Over the course of their five-month investigation, they identified serious shortcomings in the original inquiry, interviewed key witnesses, uncovered new evidence, and retraced possible routes through the Panamanian cloud forest.
 
 - SlimLizzy — translation
 - Ailura — proofreading, editing, and quality assurance
@@ -40,10 +51,12 @@ Available in Russian.
   status="done"
   href="https://steamcommunity.com/sharedfiles/filedetails/?id=3034346175"
   button="View on Steam"
+  href2="https://steamcommunity.com/app/1677770/discussions/0/3833171785699386747"
+  button2="Russian localization patch"
 >}}
-A complete Russian translation of the game and all its DLC, including hints and solutions for every case. It is available as a Steam guide. In addition, fellow community member voltamper put a tremendous amount of work into creating a full Russian localization patch based in part on this guide. Information about the patch is [available in this discussion](https://steamcommunity.com/app/1677770/discussions/0/3833171785699386747).
+A complete Russian translation of *The Case of the Golden Idol* and all its DLC, published as a Steam guide. It also includes hints and solutions for every case.
 
-Available in Russian.
+Fellow community member voltamper put a tremendous amount of work into creating a full Russian localization patch for the game, drawing in part on our translation. You can find more information about the patch in the Steam discussion linked above.
 
 - SlimLizzy — translation and guide
 - Ailura — proofreading, editing, and quality assurance
@@ -56,9 +69,7 @@ Available in Russian.
   href="https://steamcommunity.com/sharedfiles/filedetails/?id=3294164624"
   button="View on Steam"
 >}}
-A literary Russian translation of the game.
-
-Available in Russian.
+A literary translation of *Chrono Cross* into Russian, available as a Steam guide.
 
 - SlimLizzy — translation
 - Ailura — proofreading, editing, and quality assurance
@@ -71,50 +82,54 @@ Available in Russian.
   href="https://steamcommunity.com/sharedfiles/filedetails/?id=3364689873"
   button="View on Steam"
 >}}
-A Russian translation of the game, including hints and solutions for every case.
-
-Available in Russian.
+A Russian translation of *The Rise of the Golden Idol*, the sequel to *The Case of the Golden Idol*. The guide also includes hints and solutions for every case.
 
 - SlimLizzy — translation and guide
 - Ailura — proofreading, editing, and quality assurance
 {{< /translation >}}
 
-<h2
-  id="louis-wain-project"
-  class="group text-xl sm:text-2xl font-semibold mb-4 scroll-mt-24"
->
-  <a
-    href="#louis-wain-project"
-    class="no-underline text-inherit"
-  >
-    Louis Wain: Research and literary translations
-    <span
-      aria-hidden="true"
-      class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition ml-2 text-slate-500 hover:text-slate-700"
-    >#</span>
-  </a>
-</h2>
+## Louis Wain: Research and literary translations {#louis-wain-project}
 
 <p class="text-lg sm:text-xl leading-relaxed text-slate-700 mb-6">
-  Beyond his famous illustrations of cats, British artist Louis Wain
-  also wrote fiction. So did his sister Caroline. We explore the
-  family's creative legacy through historical research and Russian
-  translations of their largely forgotten literary works.
+  British artist Louis Wain is best remembered for his illustrations of cats.
+  Far fewer people know that he also wrote fiction. So did his sister Caroline.
+  Our research explores the family's creative legacy, revisits some of the
+  better-known stories about Wain's life, and brings their largely forgotten
+  literary works to Russian-speaking readers.
 </p>
 
 {{< translation
   id="louis-wain"
   title="Louis Wain: Illness, Art, and Historical Evidence"
   status="done"
-  href2="https://bodrovis.tech/posts/luis-ueyn-bolezn-iskusstvo-istoricheskie-svidetelstva/"
-  button2="Read on our blog (ru)"
-  href="https://bodrovis.tech/posts/louis-wain-illness-art-historical-evidence/"
-  button="Read on our blog (en)"
-  href3="https://www.youtube.com/watch?v=5EnEKHbKmOA"
-  button3="Audio version (ru)"
   heading="h3"
+  href="https://bodrovis.tech/posts/louis-wain-illness-art-historical-evidence/"
+  button="Read in English"
+  href2="https://bodrovis.tech/posts/luis-ueyn-bolezn-iskusstvo-istoricheskie-svidetelstva/"
+  button2="Read in Russian"
+  href3="https://www.youtube.com/watch?v=5EnEKHbKmOA"
+  button3="Listen in Russian"
 >}}
-A detailed investigation into the life and illness of British artist Louis Wain, best known for his drawings of cats. We examine biographies, contemporary newspapers, archival documents, and surviving medical records, as well as the origins of the famous myth of the “disintegrating cats”.
+How much of what we know about Louis Wain's mental illness is supported by historical evidence?
+
+In this investigation, we examine biographies, contemporary newspapers, archival documents, and surviving medical records. We also trace the origins of the famous “disintegrating cats” narrative and explore how a particular interpretation of Wain's artwork came to shape public perceptions of his illness.
+{{< /translation >}}
+
+{{< translation
+  id="louis-wain-literary-world"
+  title="Beyond the Cats: The Literary World of Louis Wain"
+  heading="h3"
+  status="done"
+  href="https://bodrovis.tech/posts/literaturnyy-mir-luisa-ueyna/"
+  button="Read in Russian"
+  href2="https://www.youtube.com/watch?v=Omp55JLWuEE"
+  button2="Listen in Russian"
+>}}
+What do shipwrecks, supernatural encounters, cosmic catastrophes, and the poetry of Omar Khayyam have in common? They all found their way into the literary works of Louis Wain.
+
+In this article, we explore a lesser-known side of the celebrated British illustrator through the short stories published in *Louis Wain’s Annual*. We look at his fascination with the supernatural, his philosophical and religious ideas, and the curious relationship between his writing and his visual imagination.
+
+We also take a closer look at *The Sixth Sense*, a supernatural tale written by his sister Caroline, who appears to have shared some of his more unusual interests.
 {{< /translation >}}
 
 {{< translation
@@ -123,18 +138,13 @@ A detailed investigation into the life and illness of British artist Louis Wain,
   heading="h3"
   status="done"
   href="/translations/louis-wain-where-mystery-reigns-supreme/"
-  button="Read the story (ru)"
+  button="Read in Russian"
 >}}
-A Russian literary translation of a short story by Louis Wain,
-published in *Louis Wain’s Annual* in 1907.
+After a violent storm in the Atlantic, a helmsman named Bill finds himself tied to the wheel of a wrecked vessel, surrounded by hungry sharks. What follows is an extraordinary journey into the depths of the ocean, where the boundaries between reality and imagination begin to blur.
 
-After a violent storm in the Atlantic, a helmsman named Bill finds
-himself tied to the wheel of a wrecked vessel, surrounded by hungry
-sharks. What follows is an extraordinary journey into the depths
-of the ocean, where the boundaries between reality and imagination
-begin to blur.
+Originally published in *Louis Wain’s Annual* in 1907.
 
-Available in Russian under the title *Там, где безраздельно царит тайна*.
+Russian title: <em lang="ru">Там, где безраздельно царит тайна</em>.
 {{< /translation >}}
 
 {{< translation
@@ -143,17 +153,15 @@ Available in Russian under the title *Там, где безраздельно ц
   heading="h3"
   status="done"
   href="/translations/louis-wain-devils-dip/"
-  button="Read the story (ru)"
+  button="Read in Russian"
 >}}
-A Russian literary translation of a largely forgotten short story
-written by Louis Wain and published in *Louis Wain’s Annual* in 1912.
+A mysterious celestial event turns a peaceful voyage across the Atlantic into a terrifying encounter with supernatural forces.
 
-A mysterious celestial event turns a peaceful voyage across the
-Atlantic into a terrifying encounter with supernatural forces.
-The story combines maritime adventure, cosmic horror, speculative
-astronomy, and Christian mysticism.
+In this unusual short story, Wain brings together maritime adventure, cosmic horror, speculative astronomy, and Christian mysticism.
 
-Available in Russian under the title *Дьявольская бездна*.
+Originally published in *Louis Wain’s Annual* in 1912.
+
+Russian title: <em lang="ru">Дьявольская бездна</em>.
 {{< /translation >}}
 
 {{< translation
@@ -162,18 +170,13 @@ Available in Russian under the title *Дьявольская бездна*.
   heading="h3"
   status="done"
   href="/translations/caroline-wain-sixth-sense/"
-  button="Read the story (ru)"
+  button="Read in Russian"
 >}}
-A Russian literary translation of a supernatural short story by
-Caroline Wain, the sister of British artist Louis Wain, published
-in *Louis Wain’s Annual* in 1912.
+An aviator discovers that he can see mysterious shadowy beings during his flights. One night, an apparition asks him to save a young girl, promising to save his life in return. Fulfilling that promise, however, may cost him the very thing he loves most.
 
-An aviator discovers that he can see mysterious shadowy beings
-during his flights. One night, an apparition asks him to save
-a young girl, promising to save his life in return. Fulfilling
-that promise, however, may cost him the very thing he loves most.
+Written by Caroline Wain, Louis's sister, this supernatural tale appeared alongside *The Devil’s Dip* in the 1912 edition of *Louis Wain’s Annual*.
 
-Available in Russian under the title *Шестое чувство*.
+Russian title: <em lang="ru">Шестое чувство</em>.
 {{< /translation >}}
 
 {{< translation
@@ -182,22 +185,15 @@ Available in Russian under the title *Шестое чувство*.
   heading="h3"
   status="done"
   href="/translations/louis-wain-phantom-ship/"
-  button="Read the story (ru)"
+  button="Read in Russian"
 >}}
-A Russian literary translation of a largely forgotten supernatural
-short story written by Louis Wain and published in *Louis Wain’s
-Annual* in 1914.
+A mysterious phantom ship sails the oceans, inhabited by spectral beings and ruled by a powerful master. Among its inhabitants is a rebellious spirit who retains something of his earthly nature and refuses to submit to supernatural control.
 
-A mysterious phantom ship sails the oceans, inhabited by spectral
-beings and ruled by a powerful master. Among its inhabitants is
-a rebellious spirit who retains something of his earthly nature
-and refuses to submit to supernatural control.
+Through vivid maritime imagery, supernatural horror, and Christian mysticism, Wain explores lost love, the limits of human will, moral responsibility, and spiritual redemption.
 
-Combining vivid maritime imagery, supernatural horror, and Christian
-mysticism, Wain explores lost love, human will, moral responsibility,
-and spiritual redemption.
+Originally published in *Louis Wain’s Annual* in 1914.
 
-Available in Russian under the title *Корабль-призрак*.
+Russian title: <em lang="ru">Корабль-призрак</em>.
 {{< /translation >}}
 
 {{< translation
@@ -206,18 +202,13 @@ Available in Russian under the title *Корабль-призрак*.
   heading="h3"
   status="done"
   href="/translations/louis-wain-cats-rubaiyat/"
-  button="Read the story (ru)"
+  button="Read in Russian"
 >}}
-A Russian literary translation of a largely forgotten philosophical
-short story written by Louis Wain and published in *Louis Wain’s
-Annual* in 1915.
+What might a cat make of the mysteries of life, death, and the great beyond?
 
-Told from the perspective of a cat seeking to understand the mysterious
-"great beyond", the story explores loneliness, love, grief, conscience,
-animal instincts, and the limitations of human perception. Wain weaves
-poetic imagery and philosophical reflections together with direct
-quotations from Edward FitzGerald’s English rendition of the
-*Rubaiyat of Omar Khayyam*.
+Told from a cat's perspective, this philosophical short story explores loneliness, love, grief, conscience, animal instincts, and the limitations of human perception. Wain weaves his reflections together with poetic imagery and direct quotations from Edward FitzGerald’s English rendition of the *Rubaiyat of Omar Khayyam*.
 
-Available in Russian under the title *Кошачий рубайят*.
+Originally published in *Louis Wain’s Annual* in 1915.
+
+Russian title: <em lang="ru">Кошачий рубайят</em>.
 {{< /translation >}}

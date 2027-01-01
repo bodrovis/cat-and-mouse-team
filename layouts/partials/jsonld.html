@@ -1,0 +1,251 @@
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $websiteID := printf "%s#website" $home -}}
+{{- $pageID := printf "%s#webpage" .Permalink -}}
+
+{{- $locale := .Params.contentLanguage | default site.Language.Locale | default "en-US" -}}
+{{- $description := .Description | default site.Params.description | plainify | htmlUnescape -}}
+{{- $title := .Title | default site.Title -}}
+
+{{- if .IsHome -}}
+  {{- $title = site.Title -}}
+{{- end -}}
+
+{{- $graph := slice -}}
+
+{{/* Organization */}}
+
+{{- $organization := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" site.Title
+  "alternateName" (site.Params.shortName | default "Cat & Mouse")
+  "url" $home
+  "description" site.Params.description
+-}}
+
+{{- with site.Params.email -}}
+  {{- $organization = merge $organization (dict "email" .) -}}
+{{- end -}}
+
+{{- with resources.Get "images/logo.svg" -}}
+  {{- $logo := . -}}
+
+  {{- if not hugo.IsDevelopment -}}
+    {{- $logo = $logo | fingerprint "sha256" -}}
+  {{- end -}}
+
+  {{- $organization = merge $organization (dict
+    "logo" (dict
+      "@type" "ImageObject"
+      "url" $logo.Permalink
+    )
+  ) -}}
+{{- end -}}
+
+{{- $graph = $graph | append $organization -}}
+
+{{/* Website */}}
+
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteID
+  "url" $home
+  "name" site.Title
+  "description" site.Params.description
+  "inLanguage" "en-US"
+  "publisher" (dict "@id" $orgID)
+-}}
+
+{{- $graph = $graph | append $website -}}
+
+{{/* Current page */}}
+
+{{- $pageType := cond .IsSection "CollectionPage" "WebPage" -}}
+
+{{- $webpage := dict
+  "@type" $pageType
+  "@id" $pageID
+  "url" .Permalink
+  "name" $title
+  "description" $description
+  "inLanguage" $locale
+  "isPartOf" (dict "@id" $websiteID)
+  "publisher" (dict "@id" $orgID)
+-}}
+
+{{- if .IsHome -}}
+  {{- $webpage = merge $webpage (dict
+    "about" (dict "@id" $orgID)
+  ) -}}
+{{- else -}}
+  {{- $webpage = merge $webpage (dict
+    "breadcrumb" (dict
+      "@id" (printf "%s#breadcrumb" .Permalink)
+    )
+  ) -}}
+{{- end -}}
+
+{{/* Literary translations */}}
+
+{{/* Literary translations */}}
+
+{{- if .Params.originalTitle -}}
+  {{- $params := .Params -}}
+  {{- $workID := printf "%s#translation" .Permalink -}}
+  {{- $originalID := printf "%s#original" .Permalink -}}
+
+  {{- $original := dict
+    "@type" "ShortStory"
+    "@id" $originalID
+    "name" $params.originalTitle
+    "inLanguage" ($params.originalLanguage | default "en")
+  -}}
+
+  {{- $translation := dict
+    "@type" "ShortStory"
+    "@id" $workID
+    "name" $title
+    "url" .Permalink
+    "description" $description
+    "inLanguage" $locale
+    "translationOfWork" (dict "@id" $originalID)
+    "mainEntityOfPage" (dict "@id" $pageID)
+    "publisher" (dict "@id" $orgID)
+  -}}
+
+  {{/* Original author */}}
+
+  {{- with $params.originalAuthor -}}
+    {{- $authorID := printf "%s#person-%s" $home (. | urlize) -}}
+
+    {{- $author := dict
+      "@type" "Person"
+      "@id" $authorID
+      "name" .
+    -}}
+
+    {{- with $params.originalAuthorRu -}}
+      {{- $author = merge $author (dict "alternateName" .) -}}
+    {{- end -}}
+
+    {{- $graph = $graph | append $author -}}
+
+    {{- $authorRef := dict "@id" $authorID -}}
+
+    {{- $original = merge $original (dict "author" $authorRef) -}}
+    {{- $translation = merge $translation (dict "author" $authorRef) -}}
+  {{- end -}}
+
+  {{/* Translator */}}
+
+  {{- with $params.translator -}}
+    {{- $translation = merge $translation (dict
+      "translator" (dict
+        "@type" "Person"
+        "name" .
+      )
+    ) -}}
+  {{- else -}}
+    {{- $translation = merge $translation (dict
+      "translator" (dict "@id" $orgID)
+    ) -}}
+  {{- end -}}
+
+  {{/* Original publication */}}
+
+  {{- with $params.originalYear -}}
+    {{- $original = merge $original (dict
+      "datePublished" (printf "%v" .)
+    ) -}}
+  {{- end -}}
+
+  {{- with $params.originalPublication -}}
+    {{- $publication := dict
+      "@type" "CreativeWork"
+      "name" .
+      "inLanguage" ($params.originalLanguage | default "en")
+    -}}
+
+    {{- with $params.originalYear -}}
+      {{- $publication = merge $publication (dict
+        "datePublished" (printf "%v" .)
+      ) -}}
+    {{- end -}}
+
+    {{- $original = merge $original (dict
+      "isPartOf" $publication
+    ) -}}
+  {{- end -}}
+
+  {{/* Audio version */}}
+
+  {{- with $params.audioUrl -}}
+    {{- $translation = merge $translation (dict
+      "associatedMedia" (dict
+        "@type" "AudioObject"
+        "@id" (printf "%s#audio" $.Permalink)
+        "name" (printf "%s — аудиоверсия" $title)
+        "url" .
+        "inLanguage" $locale
+      )
+    ) -}}
+  {{- end -}}
+
+  {{- $graph = $graph | append $original -}}
+  {{- $graph = $graph | append $translation -}}
+
+  {{- $webpage = merge $webpage (dict
+    "mainEntity" (dict "@id" $workID)
+  ) -}}
+{{- end -}}
+
+{{/* Project collections */}}
+
+{{- if .IsSection -}}
+  {{- $noop := .Content -}}
+
+  {{- with .Store.Get "projects" -}}
+    {{- $listID := printf "%s#itemlist" $.Permalink -}}
+    {{- $items := slice -}}
+
+    {{- range $index, $project := . -}}
+      {{- $item := dict
+        "@type" "ListItem"
+        "position" (add $index 1)
+        "name" $project.title
+        "url" $project.url
+      -}}
+
+      {{- $items = $items | append $item -}}
+    {{- end -}}
+
+    {{- $itemList := dict
+      "@type" "ItemList"
+      "@id" $listID
+      "name" $title
+      "description" $description
+      "numberOfItems" (len $items)
+      "itemListElement" $items
+    -}}
+
+    {{- $graph = $graph | append $itemList -}}
+
+    {{- $webpage = merge $webpage (dict
+      "mainEntity" (dict "@id" $listID)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $graph = $graph | append $webpage -}}
+
+{{/* JSON-LD output */}}
+
+{{- $schema := dict
+  "@context" "https://schema.org"
+  "@graph" $graph
+-}}
+
+<script type="application/ld+json">
+  {{ $schema | jsonify | safeJS }}
+</script>

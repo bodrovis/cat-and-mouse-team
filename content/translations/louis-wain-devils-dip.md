@@ -2,26 +2,16 @@
 title: "Луис Уэйн — Дьявольская бездна (1912)"
 description: "Русский перевод рассказа The Devil’s Dip (1912) британского художника Луиса Уэйна. Мистическая фантастика, морские приключения и христианская символика."
 slug: "louis-wain-devils-dip"
+contentLanguage: "ru-RU"
+ogType: "article"
+originalTitle: "The Devil’s Dip"
+originalAuthor: "Louis Wain"
+originalAuthorRu: "Луис Уэйн"
+originalLanguage: "en"
+originalPublication: "Louis Wain’s Annual"
+originalYear: 1912
+audioUrl: "https://www.youtube.com/watch?v=4G0y0CFJjvA"
 ---
-
-<dl class="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 mb-8
-           grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-2
-           text-base sm:text-lg text-slate-700">
-  <dt class="font-semibold text-slate-900">Автор</dt>
-  <dd>Луис Уэйн (Louis Wain)</dd>
-
-  <dt class="font-semibold text-slate-900">Оригинальное название</dt>
-  <dd lang="en">The Devil’s Dip</dd>
-
-  <dt class="font-semibold text-slate-900">Издание</dt>
-  <dd><cite lang="en">Louis Wain’s Annual</cite>, 1912</dd>
-
-  <dt class="font-semibold text-slate-900">Перевод</dt>
-  <dd>Cat&Mouse Team</dd>
-
-  <dt class="font-semibold text-slate-900">Аудиоверсия</dt>
-  <dd><a href="https://www.youtube.com/watch?v=4G0y0CFJjvA">youtube.com/watch?v=4G0y0CFJjvA</a></dd>
-</dl>
 
 {{< story >}}
 Туманная пелена приглушила сияние звёзд, а кое-где и вовсе стёрла их с небосвода. Но прямо над головой небо прояснилось, и две звезды – одна маленькая, другая побольше – ярко засияли. Наша яхта мерно покачивалась, неспешно плывя по течению спокойной Атлантики. Едва заметные волны тихо плескались о борта.

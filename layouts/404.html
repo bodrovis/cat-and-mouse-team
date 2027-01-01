@@ -1,18 +1,29 @@
 {{ define "main" -}}
-  <section class="mx-auto max-w-2xl text-center py-12">
+  <div class="mx-auto max-w-2xl text-center py-12">
     <p class="text-7xl font-extrabold text-slate-900">404</p>
 
     <p class="mt-4 text-lg sm:text-xl text-slate-700">
-      Sorry, but the page you're looking for doesn't exist.
+      Sorry, we couldn’t find the page you’re looking for.
     </p>
 
-    <div class="mt-8">
+    <nav aria-label="Suggested pages" class="mt-8 flex flex-wrap justify-center gap-4">
       <a
-        href="{{ .Site.Home.RelPermalink }}"
-        class="inline-flex items-center rounded-lg border border-slate-900 px-4 py-2 text-lg sm:text-xl text-slate-900 hover:bg-slate-900 hover:text-white transition duration-300"
+        href="{{ site.Home.RelPermalink }}"
+        class="inline-flex items-center rounded-lg border border-slate-900 bg-slate-900 px-4 py-2 text-lg sm:text-xl text-white hover:bg-slate-700 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
       >
         Back to home
       </a>
-    </div>
-  </section>
+
+      {{- range slice "/translations" "/guides" }}
+        {{- with site.GetPage . }}
+          <a
+            href="{{ .RelPermalink }}"
+            class="inline-flex items-center rounded-lg border border-slate-900 px-4 py-2 text-lg sm:text-xl text-slate-900 hover:bg-slate-900 hover:text-white transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
+          >
+            {{ .Title }}
+          </a>
+        {{- end }}
+      {{- end }}
+    </nav>
+  </div>
 {{- end }}

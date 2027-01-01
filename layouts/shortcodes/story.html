@@ -1,5 +1,6 @@
 <div
-  class="text-lg sm:text-xl leading-relaxed text-slate-800
+  class="max-w-prose mx-auto text-lg sm:text-xl leading-relaxed text-slate-800
+         hyphens-auto text-pretty
          [&_p]:mb-3
          [&_p]:indent-8
          [&_p:last-child]:mb-0
@@ -14,7 +15,11 @@
          [&_blockquote]:border-slate-300
          [&_blockquote]:pl-5
          [&_blockquote]:italic
-         [&_hr]:my-8"
+         [&_hr]:my-8
+         [&_a]:underline
+         [&_a]:decoration-dashed
+         [&_a:hover]:no-underline
+         [&_a:hover]:text-slate-600"
   lang="{{ .Get "lang" | default "ru" }}"
 >
   {{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}

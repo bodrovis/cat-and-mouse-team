@@ -1,0 +1,73 @@
+{{- if and (not .IsHome) (ne .Kind "404") -}}
+
+  {{- $items := slice -}}
+
+  {{- range .Ancestors.Reverse -}}
+    {{- $name := cond .IsHome "Home" .Title -}}
+
+    {{- $items = $items | append (dict
+      "@type" "ListItem"
+      "position" (add (len $items) 1)
+      "name" $name
+      "item" .Permalink
+    ) -}}
+  {{- end -}}
+
+  {{- $items = $items | append (dict
+    "@type" "ListItem"
+    "position" (add (len $items) 1)
+    "name" .Title
+  ) -}}
+
+  <nav aria-label="Breadcrumb" class="mb-8">
+    <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base text-slate-600">
+      {{- range $index, $item := $items }}
+        <li class="inline-flex items-center gap-2 min-w-0">
+          {{- if gt $index 0 }}
+            <svg
+              aria-hidden="true"
+              class="size-4 shrink-0 text-slate-400"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m7 4 6 6-6 6" />
+            </svg>
+          {{- end }}
+
+          {{- with $item.item }}
+            <a
+              href="{{ . }}"
+              class="underline underline-offset-4 decoration-slate-300 hover:text-slate-900 hover:decoration-slate-900 transition-colors rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
+            >
+              {{- $item.name -}}
+            </a>
+          {{- else }}
+            <span
+              aria-current="page"
+              class="font-medium text-slate-800"
+              {{- with $.Params.contentLanguage }} lang="{{ . }}"{{ end }}
+            >
+              {{- $item.name -}}
+            </span>
+          {{- end }}
+        </li>
+      {{- end }}
+    </ol>
+  </nav>
+
+  {{- $schema := dict
+    "@context" "https://schema.org"
+    "@type" "BreadcrumbList"
+    "@id" (printf "%s#breadcrumb" .Permalink)
+    "itemListElement" $items
+  -}}
+
+  <script type="application/ld+json">
+    {{ $schema | jsonify | safeJS }}
+  </script>
+
+{{- end -}}

@@ -1,0 +1,50 @@
+{{- $params := .Params -}}
+{{- $language := $params.originalLanguage | default "en" -}}
+{{- $translator := $params.translator | default site.Title -}}
+
+<dl lang="ru" class="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 mb-8
+         grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-2
+         text-base sm:text-lg text-slate-700">
+  {{- with $params.originalAuthor }}
+  <dt class="font-semibold text-slate-900">Автор</dt>
+  <dd>
+    {{- with $params.originalAuthorRu -}}
+    {{ . }} (<span lang="{{ $language }}">{{ $params.originalAuthor }}</span>)
+    {{- else -}}
+    <span lang="{{ $language }}">{{ . }}</span>
+    {{- end -}}
+  </dd>
+  {{- end }}
+
+  {{- with $params.originalTitle }}
+  <dt class="font-semibold text-slate-900">Оригинальное название</dt>
+  <dd><cite lang="{{ $language }}">{{ . }}</cite></dd>
+  {{- end }}
+
+  {{- with $params.originalPublication }}
+  <dt class="font-semibold text-slate-900">Издание</dt>
+  <dd>
+    <cite lang="{{ $language }}">{{ . }}</cite>
+    {{- with $params.originalYear }}, {{ . }}{{ end -}}
+  </dd>
+  {{- else }}
+  {{- with $params.originalYear }}
+  <dt class="font-semibold text-slate-900">Год публикации</dt>
+  <dd>{{ . }}</dd>
+  {{- end }}
+  {{- end }}
+
+  <dt class="font-semibold text-slate-900">Перевод</dt>
+  <dd lang="{{ $params.translatorLanguage | default "en" }}">
+    {{ $translator }}
+  </dd>
+
+  {{- with $params.audioUrl }}
+  <dt class="font-semibold text-slate-900">Аудиоверсия</dt>
+  <dd>
+    <a href="{{ . }}" target="_blank" rel="noopener noreferrer"
+      class="underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500">Слушать
+      на YouTube</a>
+  </dd>
+  {{- end }}
+</dl>

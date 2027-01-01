@@ -1,13 +1,18 @@
 baseURL = 'https://catandmouseteam.xyz/'
 locale = 'en-US'
 defaultContentLanguage = 'en'
-title = 'Cat and Mouse team'
+title = 'Cat & Mouse Translation Team'
+
+enableRobotsTXT = true
 
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = 'Cat & Mouse translation team. Game translations, books, and guides.'
-  
+  description = 'Cat & Mouse is an independent translation team working on video game localization, literary translations, original books, and in-depth game guides.'
+  shortName = 'Cat & Mouse'
+  email = 'bodrovis@proton.me'
+  images = ['images/og-default.jpg']
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
@@ -20,20 +25,17 @@ disableKinds = ["taxonomy", "term"]
 
 [minify]
   minifyOutput = true
-    
+
 [outputs]
   home    = ["HTML", "RSS"]
   section = ["HTML"]
   page    = ["HTML"]
-  
+
 [build]
   [build.buildStats]
     enable = true
   [[build.cachebusters]]
     source = 'assets/notwatching/hugo_stats\.json'
-    target = 'css'
-  [[build.cachebusters]]
-    source = '(postcss|tailwind)\.config\.js'
     target = 'css'
 
 [module]

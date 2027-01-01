@@ -1,26 +1,16 @@
 ---
 title: "Луис Уэйн — Корабль-призрак (1914)"
 description: "Русский перевод мистико-философского рассказа The Phantom Ship (1914) Луиса Уэйна о призрачном корабле, утраченной любви, силе человеческой воли и духовном преображении."
+contentLanguage: "ru-RU"
+ogType: "article"
+originalTitle: "The Phantom Ship"
+originalAuthor: "Louis Wain"
+originalAuthorRu: "Луис Уэйн"
+originalLanguage: "en"
+originalPublication: "Louis Wain’s Annual"
+originalYear: 1914
+audioUrl: "https://youtu.be/C6tI3wUVY4A"
 ---
-
-<dl class="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 mb-8
-           grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-2
-           text-base sm:text-lg text-slate-700">
-  <dt class="font-semibold text-slate-900">Автор</dt>
-  <dd>Луис Уэйн (Louis Wain)</dd>
-
-  <dt class="font-semibold text-slate-900">Оригинальное название</dt>
-  <dd lang="en">The Phantom Ship</dd>
-
-  <dt class="font-semibold text-slate-900">Издание</dt>
-  <dd><cite lang="en">Louis Wain’s Annual</cite>, 1914</dd>
-
-  <dt class="font-semibold text-slate-900">Перевод</dt>
-  <dd>Cat&amp;Mouse Team</dd>
-
-  <dt class="font-semibold text-slate-900">Аудиоверсия</dt>
-  <dd><a href="https://youtu.be/C6tI3wUVY4A">youtu.be/C6tI3wUVY4A</a></dd>
-</dl>
 
 {{< story >}}
 Океан тих и спокоен. Он переливается синевой с медно-рыжими вкраплениями, искрится прозрачными изумрудными бликами. В далёкой дымке едва различим призрачный Град c прихотливыми очертаниями, раскинувшийся вдоль горизонта . Его мерцающие огоньки пляшут, словно светлячки, среди клубов дыма, исчезающих в мягких сумерках. Над Градом сияет кроткая луна, увенчанная лиловыми облаками, и прочерчивает морскую гладь полосами бледно-янтарного света.

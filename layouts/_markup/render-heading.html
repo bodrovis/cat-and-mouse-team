@@ -1,0 +1,28 @@
+{{- $classes := dict
+  "2" "text-xl sm:text-2xl"
+  "3" "text-lg sm:text-xl"
+-}}
+
+{{- $size := index $classes (printf "%d" .Level) -}}
+
+{{- if and .Page.IsSection $size }}
+  <h{{ .Level }}
+    id="{{ .Anchor }}"
+    class="group {{ $size }} font-semibold mb-4 scroll-mt-24"
+  >
+    <a
+      href="#{{ .Anchor }}"
+      class="no-underline text-inherit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-500"
+    >
+      {{- .Text -}}
+      <span
+        aria-hidden="true"
+        class="ml-2 text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 hover:text-slate-700"
+      >#</span>
+    </a>
+  </h{{ .Level }}>
+{{- else }}
+  <h{{ .Level }} id="{{ .Anchor }}">
+    {{- .Text -}}
+  </h{{ .Level }}>
+{{- end }}

@@ -1,26 +1,16 @@
 ---
 title: "Луис Уэйн — Кошачий рубайят (1915)"
 description: "Русский перевод философского рассказа The Cat’s Rubaiyat (1915) Луиса Уэйна о любви, одиночестве, совести и познании мира, вдохновлённого рубаи Омара Хайяма."
+contentLanguage: "ru-RU"
+ogType: "article"
+originalTitle: "The Cat’s Rubaiyat"
+originalAuthor: "Louis Wain"
+originalAuthorRu: "Луис Уэйн"
+originalLanguage: "en"
+originalPublication: "Louis Wain’s Annual"
+originalYear: 1915
+audioUrl: "https://www.youtube.com/watch?v=oqY35QT9VvM"
 ---
-
-<dl class="bg-slate-50 border border-slate-200 rounded-lg p-5 sm:p-6 mb-8
-           grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6 gap-y-2
-           text-base sm:text-lg text-slate-700">
-  <dt class="font-semibold text-slate-900">Автор</dt>
-  <dd>Луис Уэйн (Louis Wain)</dd>
-
-  <dt class="font-semibold text-slate-900">Оригинальное название</dt>
-  <dd lang="en">The Cat’s Rubaiyat</dd>
-
-  <dt class="font-semibold text-slate-900">Издание</dt>
-  <dd><cite lang="en">Louis Wain’s Annual</cite>, 1915</dd>
-
-  <dt class="font-semibold text-slate-900">Перевод</dt>
-  <dd>Cat&amp;Mouse Team</dd>
-
-  <dt class="font-semibold text-slate-900">Аудиоверсия</dt>
-  <dd><a href="https://www.youtube.com/watch?v=oqY35QT9VvM">youtube.com/watch?v=oqY35QT9VvM</a></dd>
-</dl>
 
 {{< story >}}
 ## Глава 1
